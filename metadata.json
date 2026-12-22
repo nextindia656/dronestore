@@ -1,0 +1,6 @@
+{
+  "name": "Dronestore — Interactive Agri-Drone Marketplace",
+  "description": "Agricultural drone storefront featuring interactive exploded-view hover previews for drones, batteries, RPTO training, service centers, specs, and spare parts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

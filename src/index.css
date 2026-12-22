@@ -1,0 +1,527 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --surface-canvas: #f5f5f7;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border-hairline: rgba(15, 16, 18, 0.08);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: #f5f5f7;
+  background-image:
+    radial-gradient(60% 42% at 15% 0%, rgba(255, 255, 255, 0.95) 0%, rgba(245, 245, 247, 0) 70%),
+    radial-gradient(50% 38% at 88% 12%, rgba(235, 236, 240, 0.75) 0%, rgba(245, 245, 247, 0) 70%),
+    radial-gradient(55% 45% at 50% 100%, rgba(255, 255, 255, 0.85) 0%, rgba(245, 245, 247, 0) 72%);
+  background-attachment: fixed;
+  color: #0f1012;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(15, 16, 18, 0.075);
+  box-shadow: 0 10px 32px -18px rgba(15, 16, 18, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(15, 16, 18, 0.08);
+  box-shadow: 0 4px 16px -6px rgba(15, 16, 18, 0.09);
+}
+
+/* Smooth horizontal hide-scrollbar utility for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Exploded view spring animations (compositor-only) */
+@keyframes stagePopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes partBurstUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes specReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes radarRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+/* Icon micro-interaction on card hover */
+@keyframes iconExplodePulse {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  45% {
+    transform: scale(1.14) translateY(-3px);
+  }
+  100% {
+    transform: scale(1.06) translateY(-1px);
+  }
+}
+
+@keyframes rotorSpin {
+  0% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleX(0.35);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes cartReceiveBounce {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.18) translateY(-2px);
+  }
+  65% {
+    transform: scale(0.95) translateY(1px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.85);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.92);
+  }
+}
+
+/* Orbiting Drones Fleet Animations (compositor-only) */
+@keyframes droneBurstOut {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.32);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orbitFlightCenter {
+  0%, 100% {
+    transform: translate3d(0px, -4px, 0) rotate(-1.5deg) scale(1);
+  }
+  25% {
+    transform: translate3d(18px, -14px, 0) rotate(2deg) scale(1.03);
+  }
+  50% {
+    transform: translate3d(0px, -2px, 0) rotate(1deg) scale(0.99);
+  }
+  75% {
+    transform: translate3d(-18px, -12px, 0) rotate(-2.5deg) scale(1.02);
+  }
+}
+
+@keyframes orbitFlightLeft {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-4deg) scale(0.95);
+  }
+  33% {
+    transform: translate3d(16px, -16px, 0) rotate(2.5deg) scale(1);
+  }
+  66% {
+    transform: translate3d(-10px, -8px, 0) rotate(-5deg) scale(0.92);
+  }
+}
+
+@keyframes orbitFlightRight {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(4deg) scale(0.96);
+  }
+  33% {
+    transform: translate3d(-16px, -15px, 0) rotate(-2deg) scale(1.02);
+  }
+  66% {
+    transform: translate3d(12px, -7px, 0) rotate(5deg) scale(0.93);
+  }
+}
+
+@keyframes orbitFlightTop {
+  0%, 100% {
+    transform: translate3d(-12px, 0px, 0) rotate(-2deg) scale(0.86);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0) rotate(2.5deg) scale(0.92);
+  }
+}
+
+@keyframes droneShadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(0.76);
+    opacity: 0.14;
+  }
+}
+
+@keyframes gentleIconHover {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Realistic dual-nozzle drone spray mist plume animations */
+@keyframes mistPlumeLeft {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(0.5, 0.35) rotate(8deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(-10px, 26px, 0) scale(1.15, 1.05) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-22px, 60px, 0) scale(1.75, 1.45) rotate(15deg);
+  }
+}
+
+@keyframes mistPlumeRight {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(0.5, 0.35) rotate(-8deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(10px, 26px, 0) scale(1.15, 1.05) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, 60px, 0) scale(1.75, 1.45) rotate(-15deg);
+  }
+}
+
+@keyframes mistDropletFall {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx, 0px), 58px, 0) scale(0.4);
+  }
+}
+
+@keyframes hudPopIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-stage-in {
+  animation: stagePopIn 280ms var(--ease-spring) forwards;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.2s ease-in-out infinite;
+}
+
+.animate-part-burst {
+  animation: partBurstUp 360ms var(--ease-spring) backwards;
+}
+
+.animate-spec-reveal {
+  animation: specReveal 260ms var(--ease-spring) forwards;
+}
+
+.animate-radar {
+  animation: radarRing 1.9s ease-out infinite;
+}
+
+.animate-rotor-spin {
+  animation: rotorSpin 75ms linear infinite;
+}
+
+.animate-cart-bounce {
+  animation: cartReceiveBounce 420ms var(--ease-spring);
+}
+
+.animate-toast-pop {
+  animation: toastPop 1100ms var(--ease-spring) forwards;
+}
+
+.animate-drone-burst {
+  animation: droneBurstOut 520ms var(--ease-spring) backwards;
+}
+
+.animate-orbit-center {
+  animation: orbitFlightCenter 6.2s ease-in-out infinite;
+}
+
+.animate-orbit-left {
+  animation: orbitFlightLeft 5.6s ease-in-out infinite;
+}
+
+.animate-orbit-right {
+  animation: orbitFlightRight 6.8s ease-in-out infinite;
+}
+
+.animate-orbit-top {
+  animation: orbitFlightTop 7.4s ease-in-out infinite;
+}
+
+.animate-drone-shadow {
+  animation: droneShadowPulse 3.4s ease-in-out infinite;
+}
+
+.animate-gentle-icon {
+  animation: gentleIconHover 3.4s ease-in-out infinite;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 220ms ease-out forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 380ms var(--ease-spring) forwards;
+}
+
+.animate-hud-in {
+  animation: hudPopIn 260ms var(--ease-spring) forwards;
+}
+
+.animate-mist-left {
+  animation: mistPlumeLeft 620ms ease-out infinite;
+}
+
+.animate-mist-right {
+  animation: mistPlumeRight 620ms ease-out infinite;
+}
+
+.animate-mist-drop {
+  animation: mistDropletFall 540ms linear infinite;
+}
+
+.orbit-paused {
+  animation-play-state: paused !important;
+}
+
+.group:hover .icon-explode-react {
+  animation: iconExplodePulse 420ms var(--ease-spring) forwards;
+}
+
+.group:hover .spotlight-sheen {
+  animation: sheenSweep 850ms var(--ease-spring) forwards;
+}
+
+/* Webinar live voice-wave equalizer bars */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes speakerPulse {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.06);
+  }
+}
+
+/* 3-second Netflix/JioHotstar depth carousel timer bar */
+@keyframes progressFill3s {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes floatWeightless {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-voice-bar {
+  animation: voiceWave 520ms ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-speaker-ring {
+  animation: speakerPulse 1.3s ease-in-out infinite;
+}
+
+.animate-progress-3s {
+  animation: progressFill3s 3000ms linear forwards;
+  transform-origin: left center;
+}
+
+.animate-float-weightless {
+  animation: floatWeightless 4.2s ease-in-out infinite;
+}
+
+/* Card 3D transition helper */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stage-in,
+  .animate-float-gentle,
+  .animate-part-burst,
+  .animate-spec-reveal,
+  .animate-radar,
+  .animate-drone-burst,
+  .animate-orbit-center,
+  .animate-orbit-left,
+  .animate-orbit-right,
+  .animate-orbit-top,
+  .animate-drone-shadow,
+  .animate-gentle-icon,
+  .animate-backdrop-in,
+  .animate-sheet-up,
+  .animate-hud-in,
+  .animate-mist-left,
+  .animate-mist-right,
+  .animate-mist-drop,
+  .animate-voice-bar,
+  .animate-speaker-ring,
+  .animate-progress-3s,
+  .animate-float-weightless,
+  .group:hover .icon-explode-react,
+  .group:hover .spotlight-sheen {
+    animation: none !important;
+    transition: none !important;
+  }
+}
